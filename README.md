@@ -11,10 +11,12 @@
 <br/>
 
 <p align="center">
-  <img src="https://www.gitskins.com/api/section/projects?username=isabellad1205&theme=neon&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F257909067%3Fv%3D4" alt="isabellad1205 projects visual" />
+  <img src="https://www.gitskins.com/api/section/projects?
+    🎮 **[Play The Hunger Games: Tribute Trials Quiz](https://isabellad1205.github.io/isabellad1205/hunger-games-quiz/)
+    username=isabellad1205&theme=neon&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F257909067%3Fv%3D4" alt="isabellad1205 projects visual" />
 </p>
 
-🎮 **[Play The Hunger Games: Tribute Trials Quiz](https://isabellad1205.github.io/isabellad1205/hunger-games-quiz/)
+
 - [isabellad1205](https://github.com/Isabellad1205/isabellad1205) · ★ 0
 
 </details>
