@@ -12,8 +12,7 @@
 
 <p align="center">
   <img src="https://www.gitskins.com/api/section/projects?
-    
-  username=isabellad1205&theme=neon&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F257909067%3Fv%3D4" alt="isabellad1205 projects visual" />
+    username=isabellad1205&theme=neon&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F257909067%3Fv%3D4" alt="isabellad1205 projects visual" />
 </p>
 
 
