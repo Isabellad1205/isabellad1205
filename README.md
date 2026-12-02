@@ -17,6 +17,7 @@
 
 - [isabellad1205](https://github.com/Isabellad1205/isabellad1205) · ★ 0
 - 🎮 **[Play The Hunger Games: Tribute Trials Quiz](https://isabellad1205.github.io/isabellad1205/hunger-games-quiz/)
+- https://isabellad1205.github.io/hunger-games-game/ 
 
 </details>
 
