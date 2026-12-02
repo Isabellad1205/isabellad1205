@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Hunger Games: Tribute Trials</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Montserrat:wght@400;600&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at center, #1e1b18 0%, #0d0b0a 100%);
+      color: #f4f1ea;
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: rgba(28, 25, 23, 0.95);
+      border: 2px solid #d4af37;
+      border-radius: 12px;
+      max-width: 650px;
+      width: 100%;
+      padding: 35px;
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      color: #d4af37;
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      color: #a8a29e;
+      font-style: italic;
+      margin-bottom: 25px;
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #d4af37, #aa7c11);
+      color: #0d0b0a;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 1px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #292524;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #d4af37;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      color: #d4af37;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .question-text {
+      font-size: 1.25rem;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .option-btn {
+      background: #292524;
+      color: #f4f1ea;
+      border: 1px solid #44403c;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: left;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #d4af37;
+      background: #36302e;
+    }
+
+    .option-btn.correct {
+      background: #14532d;
+      border-color: #22c55e;
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      background: #7f1d1d;
+      border-color: #ef4444;
+      color: #ffffff;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .score-display {
+      font-size: 3rem;
+      font-family: 'Cinzel', serif;
+      color: #d4af37;
+      margin: 20px 0;
+    }
+
+    .rank-title {
+      font-size: 1.4rem;
+      color: #e7e5e4;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .rank-desc {
+      color: #a8a29e;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Start Screen -->
+    <div id="start-screen">
+      <h1>The Tribute Trials</h1>
+      <p class="subtitle">"May the odds be ever in your favor."</p>
+      <p style="margin-bottom: 30px; line-height: 1.6;">Test your knowledge of Panem, the Districts, and the Arena. Answer 10 questions to see if you have what it takes to become a Victor.</p>
+      <button class="btn" onclick="startQuiz()">Enter the Arena</button>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quiz-screen" class="hidden">
+      <div class="question-header">
+        <span id="question-counter">Question 1 of 10</span>
+        <span id="score-tracker">Score: 0</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="question-text" id="question-text">Question goes here...</div>
+      <div class="options-grid" id="options-container"></div>
+      <button class="btn hidden" id="next-btn" onclick="nextQuestion()">Next Question</button>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-screen" class="hidden">
+      <h1>Arena Results</h1>
+      <div class="score-display" id="final-score">0 / 10</div>
+      <div class="rank-title" id="rank-title">District Citizen</div>
+      <p class="rank-desc" id="rank-desc">Description goes here...</p>
+      <button class="btn" onclick="startQuiz()">Re-enter the Arena</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "What is District 12's primary industry in Panem?",
+        options: ["Agriculture", "Coal Mining", "Lumber", "Textiles"],
+        answer: 1
+      },
+      {
+        question: "Who gave Katniss the Mockingjay pin in the books?",
+        options: ["Primrose Everdeen", "Gale Hawthorne", "Madge Undersee", "Cinna"],
+        answer: 2
+      },
+      {
+        question: "What poisonous berries did Katniss and Peeta threaten to eat in the 74th Hunger Games?",
+        options: ["Nightlock", "Tracker Jacker", "Belladonna", "Wolfsbane"],
+        answer: 0
+      },
+      {
+        question: "Which district is known for luxury items and produces many 'Career' tributes?",
+        options: ["District 1", "District 4", "District 7", "District 11"],
+        answer: 0
+      },
+      {
+        question: "What is the name of the genetically engineered wasps created by the Capitol?",
+        options: ["Jabberjays", "Mutts", "Tracker Jackers", "Stinger Wasps"],
+        answer: 2
+      },
+      {
+        question: "Who was Katniss and Peeta's mentor during the 74th Hunger Games?",
+        options: ["Effie Trinket", "Haymitch Abernathy", "Plutarch Heavensbee", "Finnick Odair"],
+        answer: 1
+      },
+      {
+        question: "What weapon does Finnick Odair famously use in the Arena?",
+        options: ["Bow and Arrow", "Trident", "Throwing Knives", "Spear"],
+        answer: 1
+      },
+      {
+        question: "What is the name of Prim's famously ugly cat?",
+        options: ["Buttercup", "Dandelion", "Marigold", "Thistle"],
+        answer: 0
+      },
+      {
+        question: "What was the twist for the 75th Hunger Games (the Third Quarter Quell)?",
+        options: [
+          "Twice as many tributes were reaped",
+          "Only tributes under 14 could be chosen",
+          "Tributes were reaped from the existing pool of Victors",
+          "There were no weapons in the Cornucopia"
+        ],
+        answer: 2
+      },
+      {
+        question: "What flower does President Snow always wear on his lapel to mask the scent of blood?",
+        options: ["A red carnation", "A white rose", "A yellow dandelion", "A black orchid"],
+        answer: 1
+      }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    const startScreen = document.getElementById('start-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultScreen = document.getElementById('result-screen');
+    const questionText = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options-container');
+    const nextBtn = document.getElementById('next-btn');
+    const questionCounter = document.getElementById('question-counter');
+    const scoreTracker = document.getElementById('score-tracker');
+    const progressFill = document.getElementById('progress-fill');
+
+    function startQuiz() {
+      currentQuestionIndex = 0;
+      score = 0;
+      startScreen.classList.add('hidden');
+      resultScreen.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+      scoreTracker.textContent = `Score: 0`;
+      showQuestion();
+    }
+
+    function showQuestion() {
+      nextBtn.classList.add('hidden');
+      optionsContainer.innerHTML = '';
+      
+      const currentQ = questions[currentQuestionIndex];
+      questionCounter.textContent = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+      progressFill.style.width = `${((currentQuestionIndex) / questions.length) * 100}%`;
+      questionText.textContent = currentQ.question;
+
+      currentQ.options.forEach((option, index) => {
+        const button = document.createElement('button');
+        button.textContent = option;
+        button.classList.add('option-btn');
+        button.onclick = () => selectAnswer(index, button);
+        optionsContainer.appendChild(button);
+      });
+    }
+
+    function selectAnswer(selectedIndex, selectedButton) {
+      const currentQ = questions[currentQuestionIndex];
+      const allButtons = optionsContainer.querySelectorAll('.option-btn');
+      
+      allButtons.forEach(btn => btn.disabled = true);
+
+      if (selectedIndex === currentQ.answer) {
+        selectedButton.classList.add('correct');
+        score++;
+        scoreTracker.textContent = `Score: ${score}`;
+      } else {
+        selectedButton.classList.add('wrong');
+        allButtons[currentQ.answer].classList.add('correct');
+      }
+
+      nextBtn.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      currentQuestionIndex++;
+      if (currentQuestionIndex < questions.length) {
+        showQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      quizScreen.classList.add('hidden');
+      resultScreen.classList.remove('hidden');
+      document.getElementById('final-score').textContent = `${score} / ${questions.length}`;
+
+      const rankTitle = document.getElementById('rank-title');
+      const rankDesc = document.getElementById('rank-desc');
+
+      if (score === 10) {
+        rankTitle.textContent = "Mockingjay & Arena Victor";
+        rankDesc.textContent = "Flawless victory! You outsmarted the Gamemakers and survived the Arena without a scratch.";
+      } else if (score >= 7) {
+        rankTitle.textContent = "Career Tribute";
+        rankDesc.textContent = "Impressive survival skills! Sponsors are lining up to send you supplies.";
+      } else if (score >= 4) {
+        rankTitle.textContent = "District Survivor";
+        rankDesc.textContent = "You know enough to stay hidden in the woods, though the Cornucopia might still be risky.";
+      } else {
+        rankTitle.textContent = "Capitol Citizen";
+        rankDesc.textContent = "You might want to brush up on your Panem history before the next Reaping!";
+      }
+    }
+  </script>
+</body>
+</html>
